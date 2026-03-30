@@ -24,10 +24,6 @@ service cloud.firestore {
       return getUserData().role == 'client';
     }
 
-    function isInterpreter() {
-      return getUserData().role == 'interpreter';
-    }
-
     // ── Users ───────────────────────────────────────────────────────────────
     match /users/{uid} {
       allow read: if isAuthenticated() && (isOwner(uid) || isAdmin());
